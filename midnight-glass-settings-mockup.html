@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings (Midnight Glass) — Minimalist Player</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-primary': '#232526',
+        'midnight-secondary': '#414345',
+        'light-primary': '#685688',
+        'light-on-primary': '#FEF7FF',
+        'light-primary-container': '#DBC5FE',
+        'light-on-primary-container': '#4E3D6C',
+        'light-secondary': '#645B71',
+        'light-on-secondary': '#FEF7FF',
+        'light-secondary-container': '#EADEF7',
+        'light-on-secondary-container': '#564E63',
+        'light-tertiary': '#7D516D',
+        'light-on-tertiary': '#FFF7F8',
+        'light-tertiary-container': '#FCC4E5',
+        'light-on-tertiary-container': '#653C57',
+        'light-error': '#A8364B',
+        'light-on-error': '#FFF7F7',
+        'light-error-container': '#F97386',
+        'light-on-error-container': '#6E0523',
+        'light-background': '#FEF7FE',
+        'light-on-background': '#35313A',
+        'light-surface': '#FEF7FE',
+        'light-surface-dim': '#DFD7E3',
+        'light-surface-bright': '#FEF7FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FA',
+        'light-surface-container': '#F3EBF5',
+        'light-surface-container-high': '#EDE6F0',
+        'light-surface-container-highest': '#E8E0EC',
+        'light-on-surface': '#35313A',
+        'light-surface-variant': '#E8E0EC',
+        'light-on-surface-variant': '#625D67',
+        'light-outline': '#7E7983',
+        'light-outline-variant': '#B6AFBB',
+        'light-inverse-surface': '#0F0D12',
+        'light-inverse-on-surface': '#A09BA1',
+        'light-inverse-primary': '#DBC5FE',
+        'dark-primary': '#D0BFEB',
+        'dark-on-primary': '#473A5E',
+        'dark-primary-container': '#5A4C71',
+        'dark-on-primary-container': '#ECDDFF',
+        'dark-secondary': '#CDC2DB',
+        'dark-on-secondary': '#443D51',
+        'dark-secondary-container': '#40384C',
+        'dark-on-secondary-container': '#C6BBD3',
+        'dark-tertiary': '#FFD8ED',
+        'dark-on-tertiary': '#6F4460',
+        'dark-tertiary-container': '#FCC4E5',
+        'dark-on-tertiary-container': '#653C57',
+        'dark-error': '#F97386',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#871C34',
+        'dark-on-error-container': '#FF97A3',
+        'dark-background': '#0F0D12',
+        'dark-on-background': '#EBE3EF',
+        'dark-surface': '#0F0D12',
+        'dark-surface-dim': '#0F0D12',
+        'dark-surface-bright': '#2E2A33',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#151218',
+        'dark-surface-container': '#1B181F',
+        'dark-surface-container-high': '#211E26',
+        'dark-surface-container-highest': '#28242D',
+        'dark-on-surface': '#EBE3EF',
+        'dark-surface-variant': '#28242D',
+        'dark-on-surface-variant': '#AFA9B4',
+        'dark-outline': '#79737E',
+        'dark-outline-variant': '#4B4650',
+        'dark-inverse-surface': '#FEF7FE',
+        'dark-inverse-on-surface': '#575459',
+        'dark-inverse-primary': '#67587F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-midnight-primary text-light-surface-container-lowest font-body antialiased selection:bg-light-surface-container-lowest/25">
+
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto overflow-hidden flex flex-col bg-gradient-to-br from-midnight-primary via-midnight-secondary to-midnight-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimalist Frosted Glass Header -->
+    <header class="relative z-10 flex flex-col gap-gutter-md px-page-margin pt-gutter-lg pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/20 text-light-surface-container-lowest shadow-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+        </button>
+
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-surface-container-lowest">Settings</h1>
+      </div>
+
+      <!-- Search Settings Glass Input -->
+      <label class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/20 shadow-lg cursor-text">
+        <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">search</span>
+        <input id="settings-search-input" type="search" placeholder="Search settings" aria-label="Search settings" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-surface-container-lowest placeholder:text-dark-on-surface focus:ring-0 focus:outline-none">
+      </label>
+    </header>
+
+    <!-- Main Settings Content -->
+    <main class="relative z-10 flex flex-col gap-gutter-lg px-page-margin pb-40">
+
+      <!-- Account & Listen Together -->
+      <section aria-label="Account and social" class="flex flex-col divide-y divide-light-surface-container-lowest/10 rounded-xl bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/20 shadow-xl overflow-hidden">
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">person</span>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Account &amp; integrations</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Not signed in</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">group</span>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Listen together</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Share a code and play the same music, in time</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Audio Quality Section -->
+      <section aria-label="Audio quality" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider text-dark-on-surface px-gutter-xs">Audio Quality</h2>
+
+        <div class="flex flex-col divide-y divide-light-surface-container-lowest/10 rounded-xl bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/20 shadow-xl overflow-hidden">
+          <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">extension</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Sources</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Where audio comes from and the order used</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <!-- Interactive Toggle: Direct Source Stream -->
+          <div class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Direct Source Stream</span>
+            <button id="direct-stream-toggle" type="button" role="switch" aria-checked="false" aria-label="Direct Source Stream" class="relative inline-flex items-center w-12 h-7 rounded-full bg-light-surface-container-lowest/20 border border-light-surface-container-lowest/25 transition-colors duration-state-change shrink-0 p-gutter-xs">
+              <span id="direct-stream-thumb" class="w-5 h-5 rounded-full bg-light-surface-container-lowest shadow-md transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">wifi</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">On Wi-Fi</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest/15 text-light-surface-container-lowest">In use</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Lossless</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">signal_cellular_alt</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">On mobile data</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Lossless</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <!-- Dolby Atmos (Unavailable on device) -->
+          <div class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">surround_sound</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Dolby Atmos</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface text-pretty">This device can't play Atmos, so these songs play in their usual version</span>
+              </div>
+            </div>
+            <div aria-hidden="true" class="relative inline-flex items-center w-12 h-7 rounded-full bg-light-surface-container-lowest/10 border border-light-surface-container-lowest/15 shrink-0 p-gutter-xs">
+              <span class="w-5 h-5 rounded-full bg-dark-on-surface/60"></span>
+            </div>
+          </div>
+
+          <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">download</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Downloads</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- General Preferences -->
+      <section aria-label="Preferences" class="flex flex-col divide-y divide-light-surface-container-lowest/10 rounded-xl bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/20 shadow-xl overflow-hidden">
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">tune</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Content Preferences</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">brush</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Appearance</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">speed</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Performance</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">library_music</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Local Music</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">storage</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Storage</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Your data</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">more_horiz</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Miscellaneous</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">App Update</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">language</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Language</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">badge</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">Developer Credits</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="settings-row flex items-center justify-between gap-gutter-md p-gutter-md text-left hover:bg-light-surface-container-lowest/10 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">info</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-surface-container-lowest">About App</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Version Footer -->
+      <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm text-center">
+        <span data-design-text-token="label-md" class="font-mono text-mono-sm tabular-nums text-dark-on-surface">V-Tune 3.O 1.0.0</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface">~YouTube Music &amp; Listen Together Backend</span>
+      </div>
+
+    </main>
+
+    <!-- Floating Midnight Glass Mini-Player + Bottom Navigation -->
+    <div class="fixed bottom-0 inset-x-0 z-30 max-w-[390px] mx-auto px-page-margin pb-gutter-md pt-gutter-sm flex flex-col gap-gutter-sm bg-gradient-to-t from-midnight-primary via-midnight-primary/90 to-transparent">
+
+      <!-- Mini-Player Glass Bar -->
+      
+
+      <!-- Bottom Navigation Glass Pill -->
+      <nav aria-label="Primary navigation" class="grid grid-cols-4 items-center px-gutter-sm py-gutter-xs rounded-full bg-midnight-primary/80 backdrop-blur-2xl border border-light-surface-container-lowest/20 shadow-2xl">
+        <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-dark-on-surface hover:text-light-surface-container-lowest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Home</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-dark-on-surface hover:text-light-surface-container-lowest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">explore</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Explore</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-dark-on-surface hover:text-light-surface-container-lowest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">library_music</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Library</span>
+        </button>
+        <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full bg-light-surface-container-lowest/15 text-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">search</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Search</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('settings-mini-play-btn');
+      const icon = document.getElementById('settings-mini-play-icon');
+      let playing = false;
+      if (btn && icon) {
+        btn.addEventListener('click', function () {
+          playing = !playing;
+          icon.textContent = playing ? 'pause' : 'play_arrow';
+          btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+          btn.setAttribute('aria-pressed', String(playing));
+        });
+      }
+
+      const toggle = document.getElementById('direct-stream-toggle');
+      const thumb = document.getElementById('direct-stream-thumb');
+      if (toggle && thumb) {
+        toggle.addEventListener('click', function () {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          toggle.setAttribute('aria-checked', String(next));
+          thumb.style.transform = next ? 'translateX(20px)' : 'translateX(0px)';
+          toggle.classList.toggle('bg-light-surface-container-lowest/40', next);
+          toggle.classList.toggle('bg-light-surface-container-lowest/20', !next);
+        });
+      }
+
+      const searchInput = document.getElementById('settings-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('.settings-row').forEach(function (row) {
+            const txt = row.textContent.toLowerCase();
+            row.hidden = q.length > 0 && !txt.includes(q);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

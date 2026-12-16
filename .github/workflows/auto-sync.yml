@@ -1,0 +1,33 @@
+name: Automatic Source Code Sync
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-sync:
+    name: Sync Repository Updates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Verify Repository
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: master"
+          echo "Automatic sync workflow is active."

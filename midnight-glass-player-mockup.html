@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now Playing (Midnight Glass Sheet) — Minimalist Player</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-primary': '#232526',
+        'midnight-secondary': '#414345',
+        'light-primary': '#685688',
+        'light-on-primary': '#FEF7FF',
+        'light-primary-container': '#DBC5FE',
+        'light-on-primary-container': '#4E3D6C',
+        'light-secondary': '#645B71',
+        'light-on-secondary': '#FEF7FF',
+        'light-secondary-container': '#EADEF7',
+        'light-on-secondary-container': '#564E63',
+        'light-tertiary': '#7D516D',
+        'light-on-tertiary': '#FFF7F8',
+        'light-tertiary-container': '#FCC4E5',
+        'light-on-tertiary-container': '#653C57',
+        'light-error': '#A8364B',
+        'light-on-error': '#FFF7F7',
+        'light-error-container': '#F97386',
+        'light-on-error-container': '#6E0523',
+        'light-background': '#FEF7FE',
+        'light-on-background': '#35313A',
+        'light-surface': '#FEF7FE',
+        'light-surface-dim': '#DFD7E3',
+        'light-surface-bright': '#FEF7FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FA',
+        'light-surface-container': '#F3EBF5',
+        'light-surface-container-high': '#EDE6F0',
+        'light-surface-container-highest': '#E8E0EC',
+        'light-on-surface': '#35313A',
+        'light-surface-variant': '#E8E0EC',
+        'light-on-surface-variant': '#625D67',
+        'light-outline': '#7E7983',
+        'light-outline-variant': '#B6AFBB',
+        'light-inverse-surface': '#0F0D12',
+        'light-inverse-on-surface': '#A09BA1',
+        'light-inverse-primary': '#DBC5FE',
+        'dark-primary': '#D0BFEB',
+        'dark-on-primary': '#473A5E',
+        'dark-primary-container': '#5A4C71',
+        'dark-on-primary-container': '#ECDDFF',
+        'dark-secondary': '#CDC2DB',
+        'dark-on-secondary': '#443D51',
+        'dark-secondary-container': '#40384C',
+        'dark-on-secondary-container': '#C6BBD3',
+        'dark-tertiary': '#FFD8ED',
+        'dark-on-tertiary': '#6F4460',
+        'dark-tertiary-container': '#FCC4E5',
+        'dark-on-tertiary-container': '#653C57',
+        'dark-error': '#F97386',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#871C34',
+        'dark-on-error-container': '#FF97A3',
+        'dark-background': '#0F0D12',
+        'dark-on-background': '#EBE3EF',
+        'dark-surface': '#0F0D12',
+        'dark-surface-dim': '#0F0D12',
+        'dark-surface-bright': '#2E2A33',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#151218',
+        'dark-surface-container': '#1B181F',
+        'dark-surface-container-high': '#211E26',
+        'dark-surface-container-highest': '#28242D',
+        'dark-on-surface': '#EBE3EF',
+        'dark-surface-variant': '#28242D',
+        'dark-on-surface-variant': '#AFA9B4',
+        'dark-outline': '#79737E',
+        'dark-outline-variant': '#4B4650',
+        'dark-inverse-surface': '#FEF7FE',
+        'dark-inverse-on-surface': '#575459',
+        'dark-inverse-primary': '#67587F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="range"].midnight-alt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+    input[type="range"].midnight-alt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+    input[type="range"].midnight-alt-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-midnight-primary text-light-surface-container-lowest font-body antialiased selection:bg-light-surface-container-lowest/25">
+
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto overflow-hidden flex flex-col justify-between bg-gradient-to-br from-midnight-primary via-midnight-secondary to-midnight-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Bleed Hero Artwork -->
+    <div class="absolute inset-x-0 top-0 h-[500px] pointer-events-none" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWQe8dPQhxQvVFl6S9lAe3Ui0YhbXavUCFLxKS9glbDGzfXT8LuMWB8cPwSoFHNlevXVOWYs3upj97-0bRfcVZnTS0aJD0VowgxFLn0vN3mK6UM4P_D9uSaaFyS7hz11mBCd_GNIzc3lwl0GxNAhYnP5WocTy19ADMu9_x4b8VElyrDMU9SnZmEH16ke2Yw_R20gdt9kBpzOdbaKhMVE0I-oxj2yICefOu6KhX7eOz0qlFUdBu1dRNFhs" alt class="w-full h-full object-cover object-top">
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight-primary/50 via-transparent to-midnight-primary"></div>
+    </div>
+
+    <!-- Floating Midnight Glass Header -->
+    <header class="relative z-10 flex items-center justify-between px-page-margin pt-gutter-lg gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Minimize player" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-midnight-primary/65 backdrop-blur-2xl border border-light-surface-container-lowest/25 text-light-surface-container-lowest shadow-lg transition-colors duration-state-change ease-state-change hover:bg-midnight-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+      </button>
+
+      <div class="inline-flex items-center px-gutter-md py-gutter-xs min-h-8 rounded-full bg-midnight-primary/65 backdrop-blur-2xl border border-light-surface-container-lowest/25 shadow-lg">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-surface-container-lowest">Bollywood Recharger</span>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More track options" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-midnight-primary/65 backdrop-blur-2xl border border-light-surface-container-lowest/25 text-light-surface-container-lowest shadow-lg transition-colors duration-state-change ease-state-change hover:bg-midnight-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+      </button>
+    </header>
+
+    <!-- Spacer to reveal hero artwork -->
+    <div class="min-h-[280px]" aria-hidden="true"></div>
+
+    <!-- Seamless Frosted Midnight Glass Bottom Sheet -->
+    <main class="relative z-10 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-lg rounded-t-xl bg-midnight-primary/70 backdrop-blur-2xl border-t border-light-surface-container-lowest/25 shadow-2xl">
+
+      <!-- Sheet Grabber -->
+      <div class="w-8 h-1 rounded-full bg-light-surface-container-lowest/30 mx-auto" aria-hidden="true"></div>
+
+      <!-- Track Title, Artist & Lyrics Glass Pill -->
+      <section aria-label="Track details" class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-surface-container-lowest text-balance">What Jhumka?</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Arijit Singh</p>
+        </div>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs shrink-0 rounded-full bg-light-surface-container-lowest/10 backdrop-blur-xl border border-light-surface-container-lowest/25 text-light-surface-container-lowest px-gutter-md py-gutter-xs min-h-8 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">music_note</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Lyrics</span>
+        </button>
+      </section>
+
+      <!-- Scrubber -->
+      <section aria-label="Playback progress" class="flex flex-col gap-gutter-xs">
+        <div class="relative flex items-center w-full h-5">
+          <div class="w-full h-1 rounded-full bg-light-surface-container-lowest/20 overflow-hidden pointer-events-none">
+            <div id="midalt-progress-fill" class="h-full bg-light-surface-container-lowest rounded-full" style="width: 0%;"></div>
+          </div>
+          <input id="midalt-progress-slider" type="range" min="0" max="213" value="0" step="1" aria-label="Seek track position" class="midnight-alt-slider absolute inset-0 w-full h-full cursor-pointer focus-visible:outline-none">
+        </div>
+        <div class="flex items-center justify-between">
+          <span id="midalt-time-elapsed" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-on-surface">0:00</span>
+          <span id="midalt-time-remaining" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-on-surface">-0:00</span>
+        </div>
+      </section>
+
+      <!-- Floating Glass Transport Pill -->
+      <section aria-label="Playback controls" class="flex justify-center">
+        <div class="inline-flex items-center justify-center gap-gutter-lg px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest/10 backdrop-blur-2xl border border-light-surface-container-lowest/25 shadow-lg">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous track" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-surface-container-lowest transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/15 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">fast_rewind</span>
+          </button>
+
+          <button id="midalt-play-pause-btn" data-component-id="button-icon-primary-fab" data-component-type="button" data-component-variant="icon" type="button" aria-label="Play" aria-pressed="false" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface-container-lowest text-midnight-primary shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest focus-visible:ring-offset-2">
+            <span id="midalt-play-pause-icon" class="material-symbols-outlined text-[34px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next track" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-surface-container-lowest transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/15 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">fast_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Volume Slider -->
+      <section aria-label="Volume control" class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface" aria-hidden="true">volume_down</span>
+        <div class="relative flex items-center flex-1 h-5">
+          <div class="w-full h-1 rounded-full bg-light-surface-container-lowest/20 overflow-hidden pointer-events-none">
+            <div id="midalt-volume-fill" class="h-full bg-light-surface-container-lowest/90 rounded-full" style="width: 24%;"></div>
+          </div>
+          <input id="midalt-volume-slider" type="range" min="0" max="100" value="24" step="1" aria-label="Volume" class="midnight-alt-slider absolute inset-0 w-full h-full cursor-pointer focus-visible:outline-none">
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-dark-on-surface" aria-hidden="true">volume_up</span>
+      </section>
+
+      <!-- Bottom Utility Actions & Device Pill -->
+      <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container-lowest/15">
+        <div class="flex items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Synced lyrics" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-dark-on-surface transition-colors duration-state-change ease-state-change hover:text-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[20px]">format_quote</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cast to device" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-dark-on-surface transition-colors duration-state-change ease-state-change hover:text-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[20px]">cast</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Up next queue" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-dark-on-surface transition-colors duration-state-change ease-state-change hover:text-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface-container-lowest">
+            <span class="material-symbols-outlined text-[20px]">queue_music</span>
+          </button>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest/10 border border-light-surface-container-lowest/25 text-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">This phone</span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const playBtn = document.getElementById('midalt-play-pause-btn');
+      const playIcon = document.getElementById('midalt-play-pause-icon');
+      const progressSlider = document.getElementById('midalt-progress-slider');
+      const progressFill = document.getElementById('midalt-progress-fill');
+      const timeElapsed = document.getElementById('midalt-time-elapsed');
+      const timeRemaining = document.getElementById('midalt-time-remaining');
+      const volumeSlider = document.getElementById('midalt-volume-slider');
+      const volumeFill = document.getElementById('midalt-volume-fill');
+
+      function formatTime(sec) {
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        return mins + ':' + (secs < 10 ? '0' : '') + secs;
+      }
+
+      if (playBtn && playIcon) {
+        playBtn.addEventListener('click', function () {
+          const isPlaying = playBtn.getAttribute('aria-pressed') === 'true';
+          const next = !isPlaying;
+          playBtn.setAttribute('aria-pressed', String(next));
+          playBtn.setAttribute('aria-label', next ? 'Pause' : 'Play');
+          playIcon.textContent = next ? 'pause' : 'play_arrow';
+        });
+      }
+
+      if (progressSlider && progressFill) {
+        progressSlider.addEventListener('input', function () {
+          const val = Number(progressSlider.value);
+          const max = Number(progressSlider.max);
+          const pct = (val / max) * 100;
+          progressFill.style.width = pct + '%';
+          if (timeElapsed) timeElapsed.textContent = formatTime(val);
+          if (timeRemaining) timeRemaining.textContent = '-' + formatTime(max - val);
+        });
+      }
+
+      if (volumeSlider && volumeFill) {
+        volumeSlider.addEventListener('input', function () {
+          volumeFill.style.width = volumeSlider.value + '%';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
