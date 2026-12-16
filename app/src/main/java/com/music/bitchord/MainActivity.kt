@@ -382,7 +382,7 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import java.util.Locale
-import java.util.Random
+import kotlin.random.Random
 
 /** A full first screen of a native YouTube Music radio before AutoPlay tops it up. */
 /** How much of an artist page's header scrolls away before the top fade begins. */
@@ -846,8 +846,6 @@ private fun BitChordApp(
     // over Settings rather than over whatever was playing, so closing it lands somewhere
     // the update can be found again. Nothing is downloaded until the button there is pressed.
     val updatePageRequested by ReleaseUpdateTracker.pendingOpen.collectAsStateWithLifecycle()
-    LaunchedEffect(updatePageRequested) {
-        if (!updatePageRequested) return@LaunchedEffect
     // Developer credit popup - random trigger after user has been using the app
     LaunchedEffect(showDeveloperCredit) {
         if (showDeveloperCredit) return@LaunchedEffect
@@ -855,8 +853,9 @@ private fun BitChordApp(
             showDeveloperCredit = true
         }
     }
+    LaunchedEffect(updatePageRequested) {
+        if (!updatePageRequested) return@LaunchedEffect
         dismissPlayer()
-    }
         replayStory = null
         showReplayShare = false
         webSession = null
